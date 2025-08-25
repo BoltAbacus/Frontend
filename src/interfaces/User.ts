@@ -1,4 +1,5 @@
 export interface User {
+  userId: number;
   name: {
     first: string;
     last: string;

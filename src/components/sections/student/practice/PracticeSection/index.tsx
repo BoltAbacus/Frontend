@@ -7,6 +7,7 @@ import {
   STUDENT_SET,
   STUDENT_TIMED,
   STUDENT_UNTIMED,
+  STUDENT_PVP,
 } from '@constants/routes';
 
 export interface PracticeSectionProps {}
@@ -97,6 +98,18 @@ const PracticeSection: FC<PracticeSectionProps> = () => {
             image="/images/set.png"
             description="You can set the number of questions and the time limit. The clock is ticking! Answer them all before time runs out"
             link={`${STUDENT_SET}/division`}
+            color="pink"
+          />
+        </div>
+      </div>
+      <div className="flex flex-col gap-3">
+        <p className="font-bold text-lg tablet:text-xl">⚔️ Player vs Player</p>
+        <div className="gap-6 grid grid-cols-1 desktop:grid-cols-4 tablet:grid-cols-3 py-2">
+          <PracticeCard
+            title="Battle Arena"
+            image="/images/pvp-duel.svg"
+            description="Challenge your friends in real-time math battles! Compete head-to-head and earn experience points!"
+            link={`${STUDENT_PVP}`}
             color="pink"
           />
         </div>

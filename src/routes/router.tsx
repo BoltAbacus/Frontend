@@ -3,6 +3,7 @@ import { createBrowserRouter } from 'react-router-dom';
 import DefaultLayout from '@layouts/DefaultLayout';
 import RootLayout from '@layouts/RootLayout';
 import StudentLayout from '@layouts/StudentLayout';
+import StudentLayoutWithSidebar from '@layouts/StudentLayoutWithSidebar';
 import AdminLayout from '@layouts/AdminLayout';
 import SubAdminLayout from '@layouts/SubAdminLayout';
 import TeacherLayout from '@layouts/TeacherLayout';
@@ -16,6 +17,10 @@ import ResetPasswordPageV2 from '@pages/reset-password-v2';
 import ForgotPasswordPage from '@pages/forgot-password';
 
 import StudentDashboardPage from '@pages/student/dashboard';
+import StudentRoadmapPage from '@pages/student/roadmap';
+import StudentArchivePage from '@pages/student/archive';
+import StudentVirtualAbacusPage from '@pages/student/virtual-abacus';
+import StudentLeaderboardPage from '@pages/student/leaderboard';
 import StudentLevelPage from '@pages/student/level';
 import StudentQuizPage from '@pages/student/quiz';
 import StudentOralTestPage from '@pages/student/oral-test';
@@ -24,6 +29,9 @@ import StudentTestPage from '@pages/student/test';
 import StudentReportPage from '@pages/student/report';
 import StudentProgressPage from '@pages/student/student-progress';
 import StudentPracticePage from '@pages/student/practice-mode';
+import StudentPvPPage from '@pages/student/practice-mode/pvp';
+import PvPRoomPage from '@pages/student/practice-mode/pvp/room';
+import PvPGamePage from '@pages/student/practice-mode/pvp/game';
 import StudentTimedPracticePage from '@pages/student/practice-test/timed';
 import StudentUntimedPracticePage from '@pages/student/practice-test/untimed';
 import StudentFlashCardPracticePage from '@pages/student/practice-test/flashcards';
@@ -135,10 +143,10 @@ export const router = createBrowserRouter([
           },
         ],
       },
-      // Route: 'boltabacus.com/student' -> With Navbar & Footer
+      // Route: 'boltabacus.com/student' -> With Sidebar Navigation
       {
         path: 'student',
-        element: <StudentLayout withNavBar withFooter />,
+        element: <StudentLayoutWithSidebar />,
         children: [
           {
             path: '',
@@ -149,8 +157,36 @@ export const router = createBrowserRouter([
             element: <StudentDashboardPage />,
           },
           {
+            path: 'roadmap',
+            element: <StudentRoadmapPage />,
+          },
+          {
+            path: 'archive',
+            element: <StudentArchivePage />,
+          },
+          {
+            path: 'virtual-abacus',
+            element: <StudentVirtualAbacusPage />,
+          },
+          {
+            path: 'leaderboard',
+            element: <StudentLeaderboardPage />,
+          },
+          {
             path: 'practice',
             element: <StudentPracticePage />,
+          },
+          {
+            path: 'practice/pvp',
+            element: <StudentPvPPage />,
+          },
+          {
+            path: 'practice/pvp/room/:roomId',
+            element: <PvPRoomPage />,
+          },
+          {
+            path: 'practice/pvp/game/:roomId',
+            element: <PvPGamePage />,
           },
           {
             path: 'level/:levelId',
@@ -202,6 +238,18 @@ export const router = createBrowserRouter([
           {
             path: 'practice/flashcards',
             element: <StudentFlashCardPracticePage />,
+          },
+          {
+            path: 'practice/pvp',
+            element: <StudentPvPPage />,
+          },
+          {
+            path: 'practice/pvp/room/:roomId',
+            element: <PvPRoomPage />,
+          },
+          {
+            path: 'practice/pvp/game/:roomId',
+            element: <PvPGamePage />,
           },
           {
             path: '*',

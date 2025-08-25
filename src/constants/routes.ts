@@ -14,12 +14,17 @@ export const STUDENT_DASHBOARD = `${STUDENT_ROUTE}/dashboard`;
 export const STUDENT_LEVEL = `${STUDENT_ROUTE}/level`;
 export const STUDENT_PRACTICE = `${STUDENT_ROUTE}/practice`;
 export const STUDENT_PROGRESS = `${STUDENT_ROUTE}/progress`;
+export const STUDENT_ROADMAP = `${STUDENT_ROUTE}/roadmap`;
+export const STUDENT_ARCHIVE = `${STUDENT_ROUTE}/archive`;
+export const STUDENT_VIRTUAL_ABACUS = `${STUDENT_ROUTE}/virtual-abacus`;
+export const STUDENT_LEADERBOARD = `${STUDENT_ROUTE}/leaderboard`;
 export const STUDENT_ORAL_TEST = `${STUDENT_ROUTE}/oral-test`;
 export const STUDENT_FINAL_TEST = `${STUDENT_ROUTE}/final-test`;
 export const STUDENT_FLASHCARDS = `${STUDENT_PRACTICE}/flashcards`;
 export const STUDENT_UNTIMED = `${STUDENT_PRACTICE}/untimed`;
 export const STUDENT_TIMED = `${STUDENT_PRACTICE}/timed`;
 export const STUDENT_SET = `${STUDENT_PRACTICE}/set`;
+export const STUDENT_PVP = `${STUDENT_PRACTICE}/pvp`;
 
 export const ADMIN_ROUTE = '/admin';
 export const ADMIN_DASHBOARD = `${ADMIN_ROUTE}/dashboard`;
@@ -84,6 +89,8 @@ export const STUDENT_QUIZ_ENDPOINT = '/quiz/';
 export const STUDENT_ORAL_TEST_ENDPOINT = '/oral-test/';
 export const STUDENT_FINAL_TEST_ENDPOINT = '/final-test/';
 export const STUDENT_PRACTICE_SUBMIT_ENDPOINT = '/submitPracticeQuestions/';
+export const STUDENT_PRACTICE_PROGRESS_UPDATE_ENDPOINT = '/updatePracticeProgress/';
+export const STUDENT_PRACTICE_PROGRESS_GET_ENDPOINT = '/getPracticeProgress/';
 export const STUDENT_QUIZ_SUBMIT_ENDPOINT = '/quizCorrection/';
 export const STUDENT_REPORT_ENDPOINT = '/report/';
 export const STUDENT_PROGRESS_ENDPOINT = '/getStudentProgressStudent/';
@@ -125,3 +132,16 @@ export const GET_ALL_TAG_NAMES_ENDPOINT = '/getAllTags/';
 export const GET_TAG_DETAILS_ENDPOINT = '/getTagDetails/';
 export const ADD_TAG_ENDPOINT = '/addTag/';
 export const EDIT_TAG_ENDPOINT = '/updateTagDetails/';
+
+// PVP and Experience Endpoints
+export const CREATE_PVP_ROOM_ENDPOINT = '/createPVPRoom/';
+export const JOIN_PVP_ROOM_ENDPOINT = '/joinPVPRoom/';
+export const GET_PVP_ROOM_DETAILS_ENDPOINT = '/getPVPRoomDetails/';
+export const GET_USER_EXPERIENCE_ENDPOINT = '/getUserExperience/';
+export const GET_PVP_GAME_RESULT_ENDPOINT = '/getPVPGameResult/';
+
+// PVP Endpoints
+export const START_PVP_GAME_ENDPOINT = '/startPVPGame/';
+export const SUBMIT_PVP_GAME_RESULT_ENDPOINT = '/submitPVPGameResult/';
+export const UPDATE_PLAYER_PROGRESS_ENDPOINT = '/updatePlayerProgress/';
+export const GET_PVP_LEADERBOARD_ENDPOINT = '/getPVPLeaderboard/';

@@ -2,7 +2,6 @@ import { defineConfig, loadEnv } from 'vite';
 
 import svgr from 'vite-plugin-svgr';
 import react from '@vitejs/plugin-react';
-import pluginRewriteAll from 'vite-plugin-rewrite-all';
 import path from 'node:path';
 
 export default ({ mode }) => {
@@ -10,10 +9,10 @@ export default ({ mode }) => {
 
   return defineConfig({
     server: {
-      port: parseInt(process.env.VITE_PORT),
+      port: parseInt(process.env.VITE_PORT || '5173'),
       proxy: {
         '/api': {
-          target: process.env.VITE_BACKEND_API_URL,
+          target: process.env.VITE_BACKEND_API_URL || 'http://localhost:8000',
           changeOrigin: true,
           rewrite: (path) => path.replace(/^\/api/, ''),
           secure: false,
@@ -37,6 +36,6 @@ export default ({ mode }) => {
         '@validations': path.resolve(__dirname, './src/validations'),
       },
     },
-    plugins: [react(), svgr(), pluginRewriteAll()],
+    plugins: [react(), svgr()],
   });
 };
